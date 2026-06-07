@@ -1,0 +1,175 @@
+---
+import { timeline } from '../data/timeline';
+---
+
+<section class="historia" id="historia">
+  <div class="container container--narrow section-title">
+    <p class="eyebrow">¿Cómo llegamos aqui?</p>
+    <h2>Nuestra historia</h2>
+  </div>
+
+  <div class="container">
+    <ol class="timeline" role="list">
+      {
+        timeline.map((evento, i) => (
+          <li class={`timeline__item reveal ${i % 2 === 0 ? 'is-left' : 'is-right'}`}>
+            <div class="timeline__dot" aria-hidden="true">
+              {evento.emoji ?? '•'}
+            </div>
+            <article class="timeline__card">
+              <span class="timeline__fecha">{evento.fecha}</span>
+              <h3 class="timeline__titulo">{evento.titulo}</h3>
+              {evento.imagen && (
+                <img
+                  class="timeline__img"
+                  src={evento.imagen}
+                  alt={evento.titulo}
+                  loading="lazy"
+                />
+              )}
+              <p class="timeline__desc">{evento.descripcion}</p>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    list-style: none;
+    position: relative;
+    max-width: 920px;
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  /* Linea central */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--color-primary-soft) 8%,
+      var(--color-accent-2) 92%,
+      transparent
+    );
+  }
+
+  .timeline__item {
+    position: relative;
+    width: 50%;
+    padding-block: var(--space-sm);
+    padding-inline: var(--space-lg);
+  }
+
+  .timeline__item.is-left {
+    left: 0;
+    text-align: right;
+  }
+
+  .timeline__item.is-right {
+    left: 50%;
+    text-align: left;
+  }
+
+  /* El "punto" sobre la linea */
+  .timeline__dot {
+    position: absolute;
+    top: calc(var(--space-sm) + 0.4rem);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: var(--color-surface);
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow-soft);
+    z-index: 2;
+  }
+
+  .timeline__item.is-left .timeline__dot {
+    right: -22px;
+  }
+
+  .timeline__item.is-right .timeline__dot {
+    left: -22px;
+  }
+
+  .timeline__card {
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--color-line);
+  }
+
+  .timeline__fecha {
+    font-family: var(--font-hand);
+    font-size: 1.4rem;
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .timeline__titulo {
+    margin-block: 0.2rem 0.6rem;
+  }
+
+  .timeline__img {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline__desc {
+    color: var(--color-text-soft);
+    margin-inline: 0;
+    max-width: none;
+  }
+
+  /* La entrada desliza desde el lado que le toca */
+  .timeline__item.is-left.reveal {
+    transform: translate(-28px, 28px);
+  }
+  .timeline__item.is-right.reveal {
+    transform: translate(28px, 28px);
+  }
+  .timeline__item.reveal.is-visible {
+    transform: translate(0, 0);
+  }
+
+  /* ---- Movil: una sola columna ---- */
+  @media (max-width: 720px) {
+    .timeline::before {
+      left: 22px;
+    }
+    .timeline__item,
+    .timeline__item.is-left,
+    .timeline__item.is-right {
+      width: 100%;
+      left: 0;
+      text-align: left;
+      padding-left: 60px;
+      padding-right: 0;
+    }
+    .timeline__item.is-left .timeline__dot,
+    .timeline__item.is-right .timeline__dot {
+      left: 0;
+      right: auto;
+    }
+    .timeline__item.is-left.reveal,
+    .timeline__item.is-right.reveal {
+      transform: translate(0, 28px);
+    }
+  }
+</style>

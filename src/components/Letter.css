@@ -1,0 +1,121 @@
+/* Carta — sobre y papel */
+
+.envelope {
+  position: relative;
+  display: block;
+  width: min(360px, 80vw);
+  aspect-ratio: 3 / 2;
+  margin: var(--space-md) auto 0;
+  cursor: pointer;
+  border: none;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-body);
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.envelope:hover {
+  transform: translateY(-4px);
+}
+
+/* Solapa triangular */
+.envelope__lid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: var(--color-primary-soft);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 2;
+}
+
+.envelope__pocket {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, var(--color-primary), var(--rosewood));
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  z-index: 1;
+}
+
+.envelope__heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  color: var(--cream);
+  z-index: 3;
+}
+
+.envelope__hint {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 0.95rem;
+  z-index: 4;
+}
+
+/* Papel de la carta */
+.letter__paper {
+  background: var(--color-surface-soft);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-line);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    rgba(169, 183, 198, 0.25) 32px
+  );
+  transform-origin: top center;
+  animation: unfold 0.6s ease;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: scaleY(0.6) translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+.letter__saludo {
+  font-family: var(--font-hand);
+  font-size: 1.9rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.letter__p {
+  margin-bottom: var(--space-sm);
+  line-height: 2;
+  color: var(--color-text);
+  max-width: none;
+}
+
+.letter__despedida {
+  margin-top: var(--space-md);
+  color: var(--color-text-soft);
+}
+
+.letter__firma {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter__paper {
+    animation: none;
+  }
+}

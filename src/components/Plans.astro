@@ -1,0 +1,575 @@
+---
+import { places, experiences } from '../data/plans';
+
+const PLACE_TYPES   = ['todos', 'café', 'restaurante', 'postre', 'galería', 'panadería', 'bar', 'atracción', 'viñedo'] as const;
+const EXP_CATS      = ['todas', 'activa', 'tranquila', 'creativa', 'escapada', 'en casa'] as const;
+
+const TIPO_EMOJI: Record<string, string> = {
+  todos: '🗺️', café: '☕', restaurante: '🍽️', postre: '🍨',
+  galería: '🎨', panadería: '🍞', bar: '🍸', atracción: '✨', viñedo: '🍇',
+};
+const CAT_EMOJI: Record<string, string> = {
+  todas: '💡', activa: '🏃', tranquila: '🌿', creativa: '🎨', escapada: '🗺️', 'en casa': '🏠',
+};
+
+const ITEMS_PER_PAGE = 4;
+---
+
+<section class="plans" id="planes">
+  <div class="container container--narrow section-title reveal">
+    <p class="eyebrow">lo que nos falta</p>
+    <h2>Cosas que nos faltan por hacer</h2>
+    <p class="plans__intro">
+      Lugares pendientes, planes por vivir. Cuando no sepamos a dónde ir, aquí está la lista.
+    </p>
+  </div>
+
+  <div class="container container--narrow">
+
+    <!-- Mapa -->
+    <!-- <div class="plans__map reveal">
+      <iframe
+        src="https://www.google.com/maps/d/embed?mid=1tlqp713jNVXq6bSNnxBiKorPf14X6w&ehbc=2E312F&noprof=1"
+        width="100%" height="380"
+        style="border:0; display:block;"
+        loading="lazy"
+        title="Lugares pendientes en Querétaro"
+        allowfullscreen
+      ></iframe>
+    </div> -->
+
+    <!-- Vista tabs: Lugares / Experiencias -->
+    <div class="plans__view-tabs reveal" role="tablist" aria-label="Vista">
+      <button class="plans__view-tab is-active" data-view="lugares" role="tab" aria-selected="true">
+        📍 Lugares
+      </button>
+      <button class="plans__view-tab" data-view="experiencias" role="tab" aria-selected="false">
+        💡 Experiencias
+      </button>
+    </div>
+
+    <!-- ════════ VISTA: LUGARES ════════ -->
+    <div id="view-lugares">
+      <!-- Filtros -->
+      <div class="plans__filters reveal" role="group" aria-label="Filtrar lugares">
+        {PLACE_TYPES.map((t) => (
+          <button class={`plans__pill ${t === 'todos' ? 'is-active' : ''}`} data-filter={t} data-scope="lugares">
+            {TIPO_EMOJI[t]} {t}
+          </button>
+        ))}
+      </div>
+
+      <!-- Contador -->
+      <p class="plans__count reveal">
+        <span id="places-count">{places.length}</span> lugares pendientes
+      </p>
+
+      <!-- Grid -->
+      <ul class="plans__grid" id="places-grid">
+        {places.map((p, i) => (
+          <li class="place-card reveal" data-tipo={p.tipo} data-page-item style={i >= ITEMS_PER_PAGE ? 'display:none' : ''}>
+            <div class="place-card__top">
+              <span class="place-card__emoji" aria-hidden="true">{p.emoji}</span>
+              <div class="place-card__meta">
+                <span class="place-card__tipo">{p.tipo}</span>
+                <span class="place-card__rating">{'★'.repeat(Math.round(p.rating))} {p.rating}</span>
+              </div>
+            </div>
+            <h3 class="place-card__nombre">{p.nombre}</h3>
+            <p class="place-card__cocina">{p.cocina}</p>
+            <p class="place-card__colonia">📍 {p.colonia}</p>
+            {p.horario && <p class="place-card__horario">🕐 {p.horario}</p>}
+            {p.nota   && <p class="place-card__nota">💬 {p.nota}</p>}
+          </li>
+        ))}
+      </ul>
+
+      <!-- Paginación -->
+      <div class="plans__pagination reveal" id="places-pagination">
+        <button class="plans__page-btn" id="places-prev" disabled aria-label="Página anterior">←</button>
+        <span class="plans__page-info" id="places-page-info">1 / <span id="places-total-pages">1</span></span>
+        <button class="plans__page-btn" id="places-next" aria-label="Página siguiente">→</button>
+      </div>
+    </div>
+
+    <!-- ════════ VISTA: EXPERIENCIAS ════════ -->
+    <div id="view-experiencias" style="display:none">
+      <!-- Filtros -->
+      <div class="plans__filters reveal" role="group" aria-label="Filtrar experiencias">
+        {EXP_CATS.map((c) => (
+          <button class={`plans__pill ${c === 'todas' ? 'is-active' : ''}`} data-filter={c} data-scope="experiencias">
+            {CAT_EMOJI[c]} {c}
+          </button>
+        ))}
+      </div>
+
+      <!-- Contador -->
+      <p class="plans__count reveal">
+        <span id="exp-count">{experiences.length}</span> ideas de citas
+      </p>
+
+      <!-- Grid -->
+      <ul class="plans__grid plans__grid--exp" id="exp-grid">
+        {experiences.map((e, i) => (
+          <li class="exp-card reveal" data-cat={e.categoria} data-page-item style={i >= ITEMS_PER_PAGE ? 'display:none' : ''}>
+            <span class="exp-card__emoji" aria-hidden="true">{e.emoji}</span>
+            <div class="exp-card__body">
+              <span class="exp-card__cat">{e.categoria}</span>
+              <h3 class="exp-card__titulo">{e.titulo}</h3>
+              <p class="exp-card__desc">{e.descripcion}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Paginación -->
+      <div class="plans__pagination reveal" id="exp-pagination">
+        <button class="plans__page-btn" id="exp-prev" disabled aria-label="Página anterior">←</button>
+        <span class="plans__page-info" id="exp-page-info">1 / <span id="exp-total-pages">1</span></span>
+        <button class="plans__page-btn" id="exp-next" aria-label="Página siguiente">→</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .plans__intro { color: var(--color-text-soft); margin-top: var(--space-sm); }
+
+  /* ── Mapa ───────────────────────────────────── */
+  .plans__map {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    margin-bottom: var(--space-md);
+  }
+
+  /* ── View tabs (Lugares / Experiencias) ─────── */
+  .plans__view-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: var(--space-md);
+  }
+
+  .plans__view-tab {
+    padding: 0.55em 1.4em;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-text-soft);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .plans__view-tab:hover { border-color: var(--color-primary-soft); color: var(--color-primary); }
+
+  .plans__view-tab.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--cream);
+    box-shadow: 0 4px 14px -4px rgba(180,106,114,0.4);
+  }
+
+  /* ── Filter pills ───────────────────────────── */
+  .plans__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: var(--space-sm);
+  }
+
+  .plans__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.4em 1em;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-text-soft);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .plans__pill:hover { border-color: var(--color-primary-soft); color: var(--color-primary); }
+
+  .plans__pill.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--cream);
+  }
+
+  /* ── Contador ───────────────────────────────── */
+  .plans__count {
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
+    color: var(--color-text-soft);
+    margin-bottom: var(--space-md);
+  }
+
+  /* ── Grid ───────────────────────────────────── */
+  .plans__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+    min-height: 320px;
+  }
+
+  @media (max-width: 560px) {
+    .plans__grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Place card ─────────────────────────────── */
+  .place-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--color-line);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .place-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+
+  .place-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.3rem;
+  }
+
+  .place-card__emoji { font-size: 1.8rem; line-height: 1; }
+
+  .place-card__meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+
+  .place-card__tipo {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-primary);
+    background: rgba(180,106,114,0.1);
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+  }
+
+  .place-card__rating { font-size: 0.72rem; color: var(--color-text-soft); }
+  .place-card__nombre { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.2; margin: 0; }
+  .place-card__cocina { font-size: 0.88rem; font-weight: 600; margin: 0; }
+  .place-card__colonia, .place-card__horario { font-size: 0.8rem; color: var(--color-text-soft); margin: 0; }
+  .place-card__nota { font-family: var(--font-hand); font-size: 0.95rem; color: var(--color-primary); margin: 0.2rem 0 0; line-height: 1.4; }
+
+  /* ── Experience card ────────────────────────── */
+  .exp-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--color-line);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    gap: var(--space-sm);
+    align-items: flex-start;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .exp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+
+  .exp-card__emoji { font-size: 2rem; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+
+  .exp-card__body { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .exp-card__cat {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-accent-2);
+    background: rgba(168,181,138,0.15);
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    align-self: flex-start;
+  }
+
+  .exp-card__titulo { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.2; margin: 0; }
+  .exp-card__desc { font-size: 0.88rem; color: var(--color-text-soft); margin: 0; line-height: 1.5; }
+
+  /* ── Paginación ─────────────────────────────── */
+  .plans__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+  }
+
+  .plans__page-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .plans__page-btn:hover:not(:disabled) {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--cream);
+  }
+
+  .plans__page-btn:disabled { opacity: 0.35; cursor: default; }
+
+  .plans__page-info {
+    font-family: var(--font-hand);
+    font-size: 1.2rem;
+    color: var(--color-text-soft);
+    min-width: 60px;
+    text-align: center;
+  }
+
+  /* Vacío */
+  .plans__empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: var(--font-hand);
+    font-size: 1.3rem;
+    color: var(--color-text-soft);
+    padding: var(--space-lg) 0;
+  }
+</style>
+
+<script>
+  const PER_PAGE = 4;
+
+  /* ── Helpers ─────────────────────────────────────────── */
+  function paginate(items: Element[], page: number): void {
+    items.forEach((el, i) => {
+      (el as HTMLElement).style.display =
+        i >= (page - 1) * PER_PAGE && i < page * PER_PAGE ? '' : 'none';
+    });
+  }
+
+  function updatePagination(
+    visibleItems: Element[],
+    page: number,
+    prevBtn: HTMLButtonElement,
+    nextBtn: HTMLButtonElement,
+    infoEl: HTMLElement,
+    totalEl: HTMLElement,
+  ): void {
+    const total = Math.ceil(visibleItems.length / PER_PAGE) || 1;
+    totalEl.textContent = String(total);
+    infoEl.closest('.plans__page-info')!.firstChild!.textContent = `${page} / `;
+    infoEl.textContent = String(total);
+    prevBtn.disabled = page <= 1;
+    nextBtn.disabled = page >= total;
+  }
+
+  /* ── State ───────────────────────────────────────────── */
+  let placesPage = 1;
+  let placesFilter = 'todos';
+  let expPage = 1;
+  let expFilter = 'todas';
+
+  /* ── DOM refs ────────────────────────────────────────── */
+  const placesGrid   = document.getElementById('places-grid')!;
+  const expGrid      = document.getElementById('exp-grid')!;
+  const placesCount  = document.getElementById('places-count')!;
+  const expCount     = document.getElementById('exp-count')!;
+  const placesPrev   = document.getElementById('places-prev') as HTMLButtonElement;
+  const placesNext   = document.getElementById('places-next') as HTMLButtonElement;
+  const placesInfo   = document.getElementById('places-page-info')!;
+  const placesTotal  = document.getElementById('places-total-pages')!;
+  const expPrev      = document.getElementById('exp-prev') as HTMLButtonElement;
+  const expNext      = document.getElementById('exp-next') as HTMLButtonElement;
+  const expInfo      = document.getElementById('exp-page-info')!;
+  const expTotal     = document.getElementById('exp-total-pages')!;
+
+  /* ── Filter + paginate for places ───────────────────── */
+  function applyPlaces(): void {
+    const all = Array.from(placesGrid.querySelectorAll<HTMLLIElement>('.place-card'));
+    const visible = placesFilter === 'todos'
+      ? all
+      : all.filter(c => c.dataset.tipo === placesFilter);
+
+    // hide all first
+    all.forEach(c => (c.style.display = 'none'));
+
+    placesPage = 1;
+    placesCount.textContent = String(visible.length);
+    paginate(visible, placesPage);
+
+    const total = Math.ceil(visible.length / PER_PAGE) || 1;
+    placesTotal.textContent = String(total);
+    // rewrite page info text node
+    placesInfo.childNodes[0].textContent = `${placesPage} / `;
+    placesTotal.textContent = String(total);
+    placesPrev.disabled = true;
+    placesNext.disabled = total <= 1;
+
+    // remove old empty msg
+    placesGrid.querySelector('.plans__empty')?.remove();
+    if (!visible.length) {
+      const p = document.createElement('p');
+      p.className = 'plans__empty';
+      p.textContent = 'Ningún lugar en esta categoría 🗺️';
+      placesGrid.appendChild(p);
+    }
+  }
+
+  /* ── Filter + paginate for experiences ──────────────── */
+  function applyExp(): void {
+    const all = Array.from(expGrid.querySelectorAll<HTMLLIElement>('.exp-card'));
+    const visible = expFilter === 'todas'
+      ? all
+      : all.filter(c => c.dataset.cat === expFilter);
+
+    all.forEach(c => (c.style.display = 'none'));
+
+    expPage = 1;
+    expCount.textContent = String(visible.length);
+    paginate(visible, expPage);
+
+    const total = Math.ceil(visible.length / PER_PAGE) || 1;
+    expTotal.textContent = String(total);
+    expInfo.childNodes[0].textContent = `${expPage} / `;
+    expTotal.textContent = String(total);
+    expPrev.disabled = true;
+    expNext.disabled = total <= 1;
+
+    expGrid.querySelector('.plans__empty')?.remove();
+    if (!visible.length) {
+      const p = document.createElement('p');
+      p.className = 'plans__empty';
+      p.textContent = 'Ninguna idea en esta categoría 💡';
+      expGrid.appendChild(p);
+    }
+  }
+
+  /* ── View toggle ─────────────────────────────────────── */
+  document.querySelectorAll<HTMLButtonElement>('.plans__view-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.plans__view-tab').forEach(b => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      const view = btn.dataset.view;
+      (document.getElementById('view-lugares') as HTMLElement).style.display =
+        view === 'lugares' ? '' : 'none';
+      (document.getElementById('view-experiencias') as HTMLElement).style.display =
+        view === 'experiencias' ? '' : 'none';
+    });
+  });
+
+  /* ── Filter pills ────────────────────────────────────── */
+  document.querySelectorAll<HTMLButtonElement>('.plans__pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const scope = pill.dataset.scope!;
+      // deactivate siblings
+      document.querySelectorAll<HTMLButtonElement>(`.plans__pill[data-scope="${scope}"]`)
+        .forEach(p => p.classList.remove('is-active'));
+      pill.classList.add('is-active');
+
+      if (scope === 'lugares') {
+        placesFilter = pill.dataset.filter!;
+        applyPlaces();
+      } else {
+        expFilter = pill.dataset.filter!;
+        applyExp();
+      }
+    });
+  });
+
+  /* ── Pagination buttons ──────────────────────────────── */
+  placesPrev.addEventListener('click', () => {
+    const visible = placesFilter === 'todos'
+      ? Array.from(placesGrid.querySelectorAll<HTMLLIElement>('.place-card'))
+      : Array.from(placesGrid.querySelectorAll<HTMLLIElement>('.place-card'))
+          .filter(c => c.dataset.tipo === placesFilter);
+    if (placesPage > 1) {
+      placesPage--;
+      paginate(visible, placesPage);
+      const total = Math.ceil(visible.length / PER_PAGE) || 1;
+      placesInfo.childNodes[0].textContent = `${placesPage} / `;
+      placesTotal.textContent = String(total);
+      placesPrev.disabled = placesPage <= 1;
+      placesNext.disabled = placesPage >= total;
+    }
+  });
+
+  placesNext.addEventListener('click', () => {
+    const visible = placesFilter === 'todos'
+      ? Array.from(placesGrid.querySelectorAll<HTMLLIElement>('.place-card'))
+      : Array.from(placesGrid.querySelectorAll<HTMLLIElement>('.place-card'))
+          .filter(c => c.dataset.tipo === placesFilter);
+    const total = Math.ceil(visible.length / PER_PAGE) || 1;
+    if (placesPage < total) {
+      placesPage++;
+      paginate(visible, placesPage);
+      placesInfo.childNodes[0].textContent = `${placesPage} / `;
+      placesTotal.textContent = String(total);
+      placesPrev.disabled = placesPage <= 1;
+      placesNext.disabled = placesPage >= total;
+    }
+  });
+
+  expPrev.addEventListener('click', () => {
+    const visible = expFilter === 'todas'
+      ? Array.from(expGrid.querySelectorAll<HTMLLIElement>('.exp-card'))
+      : Array.from(expGrid.querySelectorAll<HTMLLIElement>('.exp-card'))
+          .filter(c => c.dataset.cat === expFilter);
+    if (expPage > 1) {
+      expPage--;
+      paginate(visible, expPage);
+      const total = Math.ceil(visible.length / PER_PAGE) || 1;
+      expInfo.childNodes[0].textContent = `${expPage} / `;
+      expTotal.textContent = String(total);
+      expPrev.disabled = expPage <= 1;
+      expNext.disabled = expPage >= total;
+    }
+  });
+
+  expNext.addEventListener('click', () => {
+    const visible = expFilter === 'todas'
+      ? Array.from(expGrid.querySelectorAll<HTMLLIElement>('.exp-card'))
+      : Array.from(expGrid.querySelectorAll<HTMLLIElement>('.exp-card'))
+          .filter(c => c.dataset.cat === expFilter);
+    const total = Math.ceil(visible.length / PER_PAGE) || 1;
+    if (expPage < total) {
+      expPage++;
+      paginate(visible, expPage);
+      expInfo.childNodes[0].textContent = `${expPage} / `;
+      expTotal.textContent = String(total);
+      expPrev.disabled = expPage <= 1;
+      expNext.disabled = expPage >= total;
+    }
+  });
+
+  /* ── Init ────────────────────────────────────────────── */
+  applyPlaces();
+  applyExp();
+</script>

@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Timeline from '../components/Timeline.astro';
+import Gallery from '../components/Gallery.jsx';
+import Reasons from '../components/Reasons.jsx';
+import Letter from '../components/Letter.jsx';
+import Games from '../components/Games.jsx';
+import Counter from '../components/Counter.jsx';
+import Playlist from '../components/Playlist.astro';
+import Plans from '../components/Plans.astro';
+import EasterEggs from '../components/EasterEggs.jsx';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+
+<Layout title={`Para ${site.ellaNombre}`}>
+  {/* 1 */}<Hero />
+  {/* 2 */}<Timeline />
+  {/* 3 */}<Gallery client:visible />
+  {/* 4 */}<Reasons client:visible />
+  {/* 5 */}<Letter client:visible />
+  {/* 6 */}<Games client:visible />
+  {/* 7 */}<Counter client:visible />
+  {/* 8 */}<Playlist />
+  {/* 9 */}<Plans />
+  {/* 10 */}<EasterEggs client:visible />
+  {/* 11 */}<Footer />
+</Layout>
