@@ -15,7 +15,7 @@ export interface Reason {
 export const reasons: Reason[] = [
   { 
     titulo: 'Tu risa', 
-    detalle: 'Es mi sonido favorito. La escucho y automáticamente se me arregla el día entero.', 
+    detalle: 'Es mi sonido favorito. La veo y automáticamente se me arregla el día entero.', 
     emoji: '😄' 
   },
   { 
@@ -35,7 +35,7 @@ export const reasons: Reason[] = [
   },
   { 
     titulo: 'Tu pasión', 
-    detalle: 'Ver cómo te iluminas y te emocionas cuando hablas de las cosas que amas (¡como tus plantas!) es de mis cosas favoritas.', 
+    detalle: 'Ver cómo te iluminas y te emocionas cuando hablas de las cosas que amas es de mis cosas favoritas.', 
     emoji: '🪴' 
   },
   { 
@@ -50,7 +50,7 @@ export const reasons: Reason[] = [
   },
   { 
     titulo: 'Simplemente tú', 
-    detalle: 'No necesito buscarle más. Eres Vicky, y con eso me basta para ser el más feliz.', 
+    detalle: 'No necesito buscarle más. Eres increíble, y con eso me basta para ser el más feliz.', 
     emoji: '💛' 
   },
 ];

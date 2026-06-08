@@ -1,9 +1,10 @@
 /* Carta — sobre y papel */
 
+/* ── Sobre ─────────────────────────────────── */
 .envelope {
   position: relative;
   display: block;
-  width: min(360px, 80vw);
+  width: min(380px, 85vw);
   aspect-ratio: 3 / 2;
   margin: var(--space-md) auto 0;
   cursor: pointer;
@@ -12,15 +13,15 @@
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-card);
   font-family: var(--font-body);
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   overflow: hidden;
 }
 
 .envelope:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
+  box-shadow: 0 24px 60px -16px rgba(180, 106, 114, 0.5);
 }
 
-/* Solapa triangular */
 .envelope__lid {
   position: absolute;
   top: 0;
@@ -45,43 +46,64 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 2rem;
+  font-size: 2.2rem;
   color: var(--cream);
   z-index: 3;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.15));
 }
 
 .envelope__hint {
   position: absolute;
-  bottom: 0.7rem;
+  bottom: 0.9rem;
   left: 0;
   right: 0;
   text-align: center;
   color: var(--cream);
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
   font-weight: 700;
-  font-size: 0.95rem;
+  letter-spacing: 0.02em;
   z-index: 4;
 }
 
-/* Papel de la carta */
+/* ── Papel ─────────────────────────────────── */
 .letter__paper {
-  background: var(--color-surface-soft);
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fffdf8;
   border-radius: var(--radius-md);
-  padding: clamp(1.5rem, 5vw, 3rem);
-  box-shadow: var(--shadow-card);
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.75rem, 5vw, 3rem);
+  box-shadow: var(--shadow-card), 0 2px 0 0 rgba(180, 106, 114, 0.08);
   border: 1px solid var(--color-line);
+
+  /* Líneas de renglón sutiles */
   background-image: repeating-linear-gradient(
     transparent,
-    transparent 31px,
-    rgba(169, 183, 198, 0.25) 32px
+    transparent 34px,
+    rgba(169, 183, 198, 0.18) 35px
   );
+
   transform-origin: top center;
-  animation: unfold 0.6s ease;
+  animation: unfold 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Borde izquierdo rosado tipo libreta */
+.letter__paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: clamp(3rem, 8vw, 4.5rem);
+  width: 1px;
+  height: 100%;
+  background: rgba(180, 106, 114, 0.15);
+  border-radius: 1px;
 }
 
 @keyframes unfold {
   from {
     opacity: 0;
-    transform: scaleY(0.6) translateY(-12px);
+    transform: scaleY(0.55) translateY(-16px);
   }
   to {
     opacity: 1;
@@ -89,31 +111,57 @@
   }
 }
 
+/* ── Tipografía de la carta ────────────────── */
 .letter__saludo {
   font-family: var(--font-hand);
-  font-size: 1.9rem;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
   color: var(--color-primary);
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  line-height: 1.3;
 }
 
 .letter__p {
-  margin-bottom: var(--space-sm);
-  line-height: 2;
+  font-family: 'Lora', var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.08rem);
+  line-height: 2.1;
   color: var(--color-text);
   max-width: none;
+  margin-bottom: var(--space-sm);
+  text-indent: 1.5em;
+}
+
+/* Primer párrafo sin sangría (estilo editorial) */
+.letter__p:first-of-type {
+  text-indent: 0;
+}
+
+.letter__postdata {
+  font-family: var(--font-hand);
+  font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+  color: var(--color-primary-soft);
+  margin-top: var(--space-md);
+  margin-bottom: 0;
+  text-indent: 0;
+  font-style: italic;
 }
 
 .letter__despedida {
-  margin-top: var(--space-md);
+  margin-top: var(--space-lg);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   color: var(--color-text-soft);
+  margin-bottom: 0.25rem;
 }
 
 .letter__firma {
   font-family: var(--font-hand);
-  font-size: 2rem;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
   color: var(--color-primary);
+  line-height: 1.2;
+  display: block;
 }
 
+/* ── Accesibilidad ─────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .letter__paper {
     animation: none;

@@ -38,14 +38,14 @@ export const timeline: TimelineEvent[] = [
     fecha: 'Aquel viaje',
     titulo: 'Lejos, juntos',
     descripcion:
-      'Me invitaste a ir con tus papás y yo iba más estresado por el clima y la carretera que por caerles bien jaja. Fue una escapada increíble que me encantó compartir contigo.',
+      'Me invitaste a ir con tus papás y yo iba más estresado por el clima y la carretera que por todo lo demás jaja. Fue una escapada increíble que me encantó compartir contigo.',
     emoji: '🛣️',
   },
   {
     fecha: 'Ese momento que no olvido',
     titulo: 'Cuando supe que eras tu',
     descripcion:
-      'Esa cena tan linda fue demasiado cool y romántica. Nos tomaron esa foto Polaroid y recuerdo perfecto que desde esos días yo ya moría de ganas de pedirte que fueras mi novia.',
+      'En el día de San Valentín, esa cena tan linda fue demasiado cool y romántica. Nos tomaron esa foto Polaroid y recuerdo perfecto que desde esos días yo ya moría de ganas de pedirte que fueras mi novia.',
     emoji: '📸',
   },
   {
